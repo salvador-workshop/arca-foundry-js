@@ -172,12 +172,19 @@ function main() {
         bodyType: 'solid',
         positionType: 'face',
     })[0]
+
     const interlockPanelIntegrations2 = interlockPanelIntegrations({
         ...interlockDovetailPanelOpts,
         bodyType: 'mesh',
         positionType: 'side',
         panelLevels: [
             [20, 50]
+        ],
+        numSupportBrackets: 4,
+        supportBracketSize: [
+            math.inchesToMm(1/4),
+            math.inchesToMm(1/4),
+            math.inchesToMm(1/4),
         ]
     })[0]
 
@@ -187,6 +194,13 @@ function main() {
         positionType: 'face',
         panelLevels: [
             [11, math.inchesToMm(3.5)]
+        ],
+        numSupportBrackets: 3,
+        supportBracketDepth: 0,
+        supportBracketSize: [
+            math.inchesToMm(1/4),
+            math.inchesToMm(1/4),
+            math.inchesToMm(1/4),
         ]
     })[0]
 
@@ -197,7 +211,8 @@ function main() {
         panelLevels: [
             [math.inchesToMm(0.5), math.inchesToMm(2)],
             [math.inchesToMm(2.25), math.inchesToMm(3.5)],
-        ]
+        ],
+        supportBracketDepth: 0,
     })[0]
 
     const interlockPanelIntegrations5 = interlockPanelIntegrations({

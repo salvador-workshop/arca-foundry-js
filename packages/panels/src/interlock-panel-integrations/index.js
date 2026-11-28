@@ -199,7 +199,6 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
             size[1] - (postThickness * 2),
         ]
         const panelLength = panelSize[0]
-        const panelWidth = panelSize[1]
 
         const supportBracketPoints = []
         const supportBracketDist = panelLength / (numSupportBrackets + 1)
@@ -239,9 +238,7 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
             supportBracketSize,
             length,
             width,
-            panelSize,
-            panelLength,
-            panelWidth,
+            supportBracketDist,
         }
 
         /** Various key points for model */
@@ -319,11 +316,6 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
             fitGap,
             supportBracketDepth,
             supportBracketSize,
-            length,
-            width,
-            panelSize,
-            panelLength,
-            panelWidth,
         } = modelProperties.dims
 
         const {
@@ -364,6 +356,7 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
             modes: ['center', 'min', 'min'],
         }, basePanel)
 
+        let panelSupportBrackets = null
         if (numSupportBrackets > 0) {
             const supportBrackets = supportBracketPoints.map(sbPt => {
                 return translate(sbPt, supportBracket)
@@ -372,7 +365,6 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
 
             const pLevels = basePanelProps.dims.panelLevels
             const supportBracketSets = pLevels.map(pLevelPair => {
-                const panelBottom = pLevelPair[0]
                 const panelTop = pLevelPair[1]
 
                 return align({
@@ -385,6 +377,7 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
                 }, supportBracketSet)
             })
 
+            panelSupportBrackets = supportBracketSets
             panelAssembly = union(
                 panelAssembly,
                 supportBracketSets,
@@ -396,7 +389,9 @@ const interlockPanelIntegrationsInit = ({ jscad, swcadJs }) => {
 
         const modelParts = {
             mainModel,
-            basePanel
+            supportBracket: position.ctr(supportBracket),
+            basePanel: position.ctr(basePanel),
+            panelSupportBrackets,
         }
 
         return [mainModel, modelParts, modelProperties]
