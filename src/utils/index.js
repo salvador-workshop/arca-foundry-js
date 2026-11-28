@@ -33,51 +33,6 @@ const directories = {
 
 
 //----------------------------------------
-// Project Types
-//----------------------------------------
-
-
-const projectTypes = {
-    basicBox: { id: 'basic-box', description: '' },
-    basicBoxHanger: { id: 'basic-box-hanger', description: '' },
-    mouldOnePart: { id: 'mould-one-part', description: '' },
-    mouldTwoPart: { id: 'mould-two-part', description: '' },
-    oneLevelShelf: { id: 'one-level-shelf', description: '' },
-    openTwoLevelShelf: { id: 'open-two-level-shelf', description: '' },
-    twoLevelShelf: { id: 'two-level-shelf', description: '' },
-}
-
-
-//----------------------------------------
-// Standard Paths and Filenames
-//----------------------------------------
-
-
-const projectScriptNames = {}
-const projectScriptPaths = {}
-for (const projType in projectTypes) {
-    const currentProjScriptName = `${projectTypes[projType].id}.js`
-    projectScriptNames[projType] = currentProjScriptName
-        projectScriptPaths[projType] = join(assemblyScriptDir, currentProjScriptName)
-}
-
-const scriptPaths = {
-    basicBox: projectScriptPaths['basicBox'],
-    basicBoxHanger: projectScriptPaths['basicBoxHanger'],
-    mouldOnePart: projectScriptPaths['mouldOnePart'],
-    mouldTwoPart: projectScriptPaths['mouldTwoPart'],
-    oneLevelShelf: projectScriptPaths['oneLevelShelf'],
-    openTwoLevelShelf: projectScriptPaths['openTwoLevelShelf'],
-    twoLevelShelf: projectScriptPaths['twoLevelShelf'],
-}
-
-const filenames = {
-    mouldSubjectName: 'model.stl',
-    projectConfigName: 'config.json',
-}
-
-
-//----------------------------------------
 // Utility Functions
 //----------------------------------------
 
@@ -145,14 +100,11 @@ const functions = {
 
 
 //----------------------------------------
-// Various Exports
+// Exports
 //----------------------------------------
 
 
 export const utils = {
     directories,
-    projectTypes,
-    scriptPaths,
-    filenames,
     functions,
 }

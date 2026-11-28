@@ -128,7 +128,6 @@ const polyPostInit = ({ jscad, swcadJs }) => {
      */
     const polyPostOpts = (opts) => {
         const defaults = polyPostDefaults()
-        console.log('polyPostOpts() -- opts', opts)
 
         // User options
         const {
@@ -147,7 +146,6 @@ const polyPostInit = ({ jscad, swcadJs }) => {
             fitGap,
         }
 
-        console.log('polyPostOpts() -- initOpts', initOpts)
 
         return initOpts
     }
@@ -162,7 +160,6 @@ const polyPostInit = ({ jscad, swcadJs }) => {
      */
     const polyPostProps = (opts) => {
         const defaults = polyPostDefaults()
-        console.log('polyPostProps() -- prop opts', opts)
 
         const {
             length,
@@ -216,7 +213,6 @@ const polyPostInit = ({ jscad, swcadJs }) => {
             types: modelTypes,
         }
 
-        console.log('polyPostProps() -- modelProperties', modelProperties)
 
         return modelProperties
     }
