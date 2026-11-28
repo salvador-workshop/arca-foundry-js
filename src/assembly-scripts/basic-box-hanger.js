@@ -133,9 +133,9 @@ function main(params) {
         hangerHoleCutaway
     )
 
-    const widthThird = facePanelWidth / 3
-    const hangerPt1 = [widthThird / -2, 0, 0]
-    const hangerPt2 = [widthThird / 2, 0, 0]
+    const widthQuarter = facePanelWidth / 4
+    const hangerPt1 = [-widthQuarter, 0, 0]
+    const hangerPt2 = [widthQuarter, 0, 0]
 
     let rearPanel = interlockDovetailPanel({
         ...interDovetailPanelOpts,
