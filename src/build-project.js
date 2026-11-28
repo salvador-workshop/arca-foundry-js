@@ -8,6 +8,19 @@ import {
     createDir,
 } from './utils/file-system.js'
 
+import { globalConfig } from './configuration/global-config.js'
+import { assemblyConfig } from './configuration/assembly-config.js'
+
+const {
+    scriptPaths,
+    assemblyInputFilenames,
+} = assemblyConfig
+
+const {
+    mouldSubjectName,
+    projectConfigName,
+} = assemblyInputFilenames
+
 import {
     utils,
 } from './utils/index.js'
@@ -18,11 +31,6 @@ const {
     internalDir,
     internalWorkspaceDir,
 } = utils.directories
-
-const {
-    mouldSubjectName,
-    projectConfigName,
-} = utils.filenames
 
 const inputProject = process.argv[2]
 
@@ -96,23 +104,23 @@ if (detectedProject) {
             const modelPath = join(projInputDir, mouldSubjectName)
             const modelDestPath = join(projInternalDir, mouldSubjectName)
             fs.copyFileSync(modelPath, modelDestPath)
-            fs.copyFileSync(utils.scriptPaths.mouldTwoPart, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.mouldTwoPart, baseIndexDestPath)
         } else if (projectType == 'mouldOnePart') {
             const modelPath = join(projInputDir, mouldSubjectName)
             const modelDestPath = join(projInternalDir, mouldSubjectName)
             fs.copyFileSync(modelPath, modelDestPath)
-            fs.copyFileSync(utils.scriptPaths.mouldOnePart, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.mouldOnePart, baseIndexDestPath)
         } else if (projectType == 'oneLevelShelf') {
-            fs.copyFileSync(utils.scriptPaths.oneLevelShelf, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.oneLevelShelf, baseIndexDestPath)
         } else if (projectType == 'openTwoLevelShelf') {
-            fs.copyFileSync(utils.scriptPaths.openTwoLevelShelf, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.openTwoLevelShelf, baseIndexDestPath)
         } else if (projectType == 'twoLevelShelf') {
-            fs.copyFileSync(utils.scriptPaths.twoLevelShelf, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.twoLevelShelf, baseIndexDestPath)
         } else if (projectType == 'basicBoxHanger') {
-            fs.copyFileSync(utils.scriptPaths.basicBoxHanger, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.basicBoxHanger, baseIndexDestPath)
         } else {
             // default to "basic-box"
-            fs.copyFileSync(utils.scriptPaths.basicBox, baseIndexDestPath)
+            fs.copyFileSync(scriptPaths.basicBox, baseIndexDestPath)
         }
     } catch (err) {
         console.error(err);

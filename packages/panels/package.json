@@ -1,6 +1,6 @@
 {
   "name": "panels",
-  "version": "0.4.6",
+  "version": "0.5.0",
   "description": "ARCA panels generator",
   "homepage": "",
   "main": "index.js",
