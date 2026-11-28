@@ -70,6 +70,9 @@ const interlockDovetailPanel = interlockDovetailPanelModule.init({ jscad, swcadJ
 const interlockDovetailFrameModule = require('./interlock-dovetail-frame/index.js')
 const interlockDovetailFrame = interlockDovetailFrameModule.init({ jscad, swcadJs })
 
+const interlockPanelIntegrationsModule = require('./interlock-panel-integrations/index.js')
+const interlockPanelIntegrations = interlockPanelIntegrationsModule.init({ jscad, swcadJs })
+
 const groovedShelfModule = require('./grooved-shelf/index.js')
 const groovedShelf = groovedShelfModule.init({ jscad, swcadJs })
 
@@ -120,12 +123,56 @@ function main() {
         dovetailLength: math.inchesToMm(1 / 2),
     }
 
-    const interlockDovetailPanel1 = interlockDovetailPanel({
+    // const interlockDovetailPanel1 = interlockDovetailPanel({
+    //     ...interlockDovetailPanelOpts,
+    //     bodyType: 'solid',
+    //     positionType: 'face',
+    // })[0]
+    // const interlockDovetailPanel2 = interlockDovetailPanel({
+    //     ...interlockDovetailPanelOpts,
+    //     bodyType: 'mesh',
+    //     positionType: 'side',
+    //     panelLevels: [
+    //         [20, 50]
+    //     ]
+    // })[0]
+
+    // const interlockDovetailPanel3 = interlockDovetailPanel({
+    //     ...interlockDovetailPanelOpts,
+    //     bodyType: 'minimal',
+    //     positionType: 'face',
+    //     panelLevels: [
+    //         [11, math.inchesToMm(3.5)]
+    //     ]
+    // })[0]
+
+    // const interlockDovetailPanel4 = interlockDovetailPanel({
+    //     ...interlockDovetailPanelOpts,
+    //     bodyType: 'minimal',
+    //     positionType: 'side',
+    //     panelLevels: [
+    //         [math.inchesToMm(0.5), math.inchesToMm(2)],
+    //         [math.inchesToMm(2.25), math.inchesToMm(3.5)],
+    //     ]
+    // })[0]
+
+    // const interlockDovetailPanel5 = interlockDovetailPanel({
+    //     ...interlockDovetailPanelOpts,
+    //     bodyType: 'minimal',
+    //     positionType: 'side',
+    //     panelLevels: [
+    //         [math.inchesToMm(0.5), math.inchesToMm(2)],
+    //         [math.inchesToMm(2.25), math.inchesToMm(3.5)],
+    //     ],
+    //     omitBottomPanelBeam: true,
+    // })[0]
+
+    const interlockPanelIntegrations1 = interlockPanelIntegrations({
         ...interlockDovetailPanelOpts,
         bodyType: 'solid',
         positionType: 'face',
     })[0]
-    const interlockDovetailPanel2 = interlockDovetailPanel({
+    const interlockPanelIntegrations2 = interlockPanelIntegrations({
         ...interlockDovetailPanelOpts,
         bodyType: 'mesh',
         positionType: 'side',
@@ -134,7 +181,7 @@ function main() {
         ]
     })[0]
 
-    const interlockDovetailPanel3 = interlockDovetailPanel({
+    const interlockPanelIntegrations3 = interlockPanelIntegrations({
         ...interlockDovetailPanelOpts,
         bodyType: 'minimal',
         positionType: 'face',
@@ -143,7 +190,7 @@ function main() {
         ]
     })[0]
 
-    const interlockDovetailPanel4 = interlockDovetailPanel({
+    const interlockPanelIntegrations4 = interlockPanelIntegrations({
         ...interlockDovetailPanelOpts,
         bodyType: 'minimal',
         positionType: 'side',
@@ -153,7 +200,7 @@ function main() {
         ]
     })[0]
 
-    const interlockDovetailPanel5 = interlockDovetailPanel({
+    const interlockPanelIntegrations5 = interlockPanelIntegrations({
         ...interlockDovetailPanelOpts,
         bodyType: 'minimal',
         positionType: 'side',
@@ -248,12 +295,20 @@ function main() {
         interDovetailFrame4,
     ]
 
+    // const modelRow2 = [
+    //     interlockDovetailPanel1,
+    //     interlockDovetailPanel2,
+    //     interlockDovetailPanel3,
+    //     interlockDovetailPanel4,
+    //     interlockDovetailPanel5,
+    // ]
+
     const modelRow2 = [
-        interlockDovetailPanel1,
-        interlockDovetailPanel2,
-        interlockDovetailPanel3,
-        interlockDovetailPanel4,
-        interlockDovetailPanel5,
+        interlockPanelIntegrations1,
+        interlockPanelIntegrations2,
+        interlockPanelIntegrations3,
+        interlockPanelIntegrations4,
+        interlockPanelIntegrations5,
     ]
 
     const modelRow3 = [
